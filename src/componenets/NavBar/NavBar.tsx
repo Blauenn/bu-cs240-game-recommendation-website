@@ -1,0 +1,26 @@
+import { ListIcon } from "@phosphor-icons/react";
+import { useState } from "react";
+import NavBarLink from "./NavBarLink";
+
+export default function NavBar() {
+	const [isOpen, setIsOpen] = useState<boolean>(false)
+
+	return (
+		<nav className="w-full fixed z-100 bg-surface/95 flex items-center justify-between gap-8 p-8">
+			<h1 className="text-2xl font-semibold">INDIE GAMES STATION</h1>
+
+			<div className="hidden md:flex gap-8 items-center">
+				<NavBarLink to="/" label="Home" />
+				<NavBarLink to="games" label="Games" />
+				<NavBarLink to="about" label="About" />
+			</div>
+
+			<button
+				onClick={() => setIsOpen(isOpen!)}
+				className="md:hidden bg-foreground hover:bg-foreground/50 text-surface p-2 rounded-md cursor-pointer transition-all duration-200"
+			>
+				<ListIcon size={32} />
+			</button>
+		</nav>
+	)
+}

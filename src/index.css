@@ -1,12 +1,38 @@
 @import "tailwindcss";
 
 @theme {
-	--color-background: #090B14;
-	--color-surface: #191C2B;
+	--color-background: #171329;
+	--color-surface: #26203B;
 
-	--color-primary: #4338CA;
-	--color-highlight: #818CF8;
+	--color-primary: #F3459E;
+	--color-secondary: #4338CA;
+	--color-highlight: #FFB38F;
+	--color-accent: #49D9D0;
 
-	--color-foreground: #F8FAFC;
-	--color-secondary: #94A3B8;
+	--color-foreground: #FFF4EF;
+}
+
+@layer utilities {
+	.bg-vice-city {
+		background: linear-gradient(90deg,
+				#ff9347 0%,
+				#ff7369 20%,
+				#f3459e 40%,
+				#c239c5 60%,
+				#6a44c2 80%,
+				#335dce 100%);
+	}
+
+	.bg-dusk {
+		background: linear-gradient(90deg,
+				#4b3c79 0%,
+				#635a9c 25%,
+				#8c74bf 50%,
+				#c089ca 75%,
+				#f79ac9 100%);
+	}
+}
+
+@utility scale-102 {
+	scale: 102%;
 }
