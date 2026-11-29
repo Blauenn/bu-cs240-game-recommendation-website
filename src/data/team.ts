@@ -12,19 +12,19 @@ export const teamMembers: Team[] = [
 		]
 	},
 	{
-		id: 1680701234,
+		id: 1680706585,
 		firstName: "Yanisa",
 		lastName: "Wivatkamonwat",
-		imageUrl: "https://preview.redd.it/thoughts-on-jason-duval-so-far-v0-xtw3gvmplu2i1.jpeg?width=640&crop=smart&auto=webp&s=61ddc35399897cec21ac298b30b6b91ce45bd117",
+		imageUrl: "/images/paint.jpg",
 		responsibilities: [
 			"Presentation and report",
 		]
 	},
 	{
-		id: 1680701235,
+		id: 1680700588,
 		firstName: "Kittithat",
 		lastName: "Thongluea",
-		imageUrl: "https://preview.redd.it/thoughts-on-jason-duval-so-far-v0-xtw3gvmplu2i1.jpeg?width=640&crop=smart&auto=webp&s=61ddc35399897cec21ac298b30b6b91ce45bd117",
+		imageUrl: "/images/phukhao.jpg",
 		responsibilities: [
 			"Video demonstration",
 		]

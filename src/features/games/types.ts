@@ -55,6 +55,14 @@ export type Game = {
 	}[]
 }
 
+export type GameDetails = {
+	id: number
+	name: string
+	description: string
+	description_raw: string
+	background_image: string | null
+}
+
 export type GamesResponse = {
 	count: number
 	next: string | null

@@ -1,31 +1,30 @@
 import { Link } from "react-router"
 import type { Game } from "../../features/games/types"
+import Badge from "../UI/Badge"
 
 type Props = {
-	data: Game
+	game: Game
 }
 
-export default function GameCard({ data }: Props) {
+export default function GameCard({ game }: Props) {
 	return (
-		<Link to={`/game/${data.id}`}
+		<Link to={`/game/${game.id}`}
 		>
-			<div key={data.id} className="bg-surface hover:scale-102 rounded-md overflow-hidden hover:shadow-md transition-all duration-200 cursor-pointer">
+			<div key={game.id} className="bg-surface hover:scale-102 rounded-md overflow-hidden hover:shadow-md transition-all duration-200 cursor-pointer">
 				<img
-					src={data.background_image ?? ""}
-					alt={`image-${data.id}`}
+					src={game.background_image ?? ""}
+					alt={`image-${game.id}`}
 				/>
 
 				<div className="p-6">
 					<h1 className="text-2xl font-black wrap-break-words mb-4">
-						{data.name}
+						{game.name}
 					</h1>
 
 					{/* Genres */}
 					<div className="flex flex-wrap gap-2">
-						{data.genres.map((genre) => (
-							<div className="bg-foreground text-primary rounded-md px-2 py-1">
-								<p className="text-sm font-semibold">{genre.name}</p>
-							</div>
+						{game.genres.map((genre) => (
+							<Badge key={genre.id} label={genre.name} />
 						))}
 					</div>
 				</div>

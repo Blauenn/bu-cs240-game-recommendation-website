@@ -6,6 +6,7 @@ import App from "../App"
 import Game from "../pages/Game"
 import Games from "../pages/Games"
 import About from "../pages/About"
+import Collections from "../pages/Collections"
 
 const router = createBrowserRouter([
 	{
@@ -27,6 +28,10 @@ const router = createBrowserRouter([
 			{
 				path: "about",
 				Component: About,
+			},
+			{
+				path: "collections",
+				Component: Collections,
 			},
 			{
 				path: "*",

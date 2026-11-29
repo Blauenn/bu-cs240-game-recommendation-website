@@ -55,6 +55,14 @@ export type RawgGame = {
 	}[]
 }
 
+export type RawgGameDetails = {
+	id: number
+	name: string
+	description: string
+	description_raw: string
+	background_image: string | null
+}
+
 export type RawgGamesResponse = {
 	count: number
 	next: string | null
