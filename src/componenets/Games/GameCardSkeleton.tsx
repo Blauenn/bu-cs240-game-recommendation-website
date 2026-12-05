@@ -2,7 +2,7 @@ import BadgeSkeleton from "../UI/BadgeSkeleton"
 
 export default function GameCardSkeleton() {
 	const randomHeight = Math.floor(Math.random() * 13) + 12
-	const randomWidth = Math.floor(Math.random() * 17) + 16
+	const randomWidth = Math.floor(Math.random() * 14) + 13
 
 	return (
 		<div className="bg-surface rounded-md overflow-hidden">

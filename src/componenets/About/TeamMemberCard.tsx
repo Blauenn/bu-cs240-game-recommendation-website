@@ -37,7 +37,7 @@ export default function TeamMemberCard({ member }: Props) {
 			</div>
 
 			{/* Responsibilities */}
-			<div className="border-t-2 border-accent bg-foreground/10 p-2">
+			<div className="border-t-2 border-accent bg-foreground/10 px-3 py-2">
 				<h3 className="text-lg font-bold mb-1">
 					RESPONSIBILITIES
 				</h3>

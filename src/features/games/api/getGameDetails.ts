@@ -1,5 +1,6 @@
 import type { RawgGameDetails } from "../rawg.types"
 import type { GameDetails } from "../types"
+import { mapGame } from "./mapGames"
 
 const API_KEY = import.meta.env.VITE_RAWG_API_KEY
 
@@ -15,10 +16,8 @@ export async function getGameDetails(id: string): Promise<GameDetails> {
 	const game: RawgGameDetails = await response.json()
 
 	return {
-		id: game.id,
-		name: game.name,
+		...mapGame(game),
 		description: game.description,
 		description_raw: game.description_raw,
-		background_image: game.background_image,
 	}
 }

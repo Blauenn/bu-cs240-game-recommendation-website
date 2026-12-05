@@ -55,12 +55,9 @@ export type RawgGame = {
 	}[]
 }
 
-export type RawgGameDetails = {
-	id: number
-	name: string
+export type RawgGameDetails = RawgGame & {
 	description: string
 	description_raw: string
-	background_image: string | null
 }
 
 export type RawgGamesResponse = {
@@ -68,4 +65,19 @@ export type RawgGamesResponse = {
 	next: string | null
 	previous: string | null
 	results: RawgGame[]
+}
+
+export type RawgScreenshot = {
+	id: number
+	image: string
+	hidden: boolean
+	width?: number
+	height?: number
+}
+
+export type RawgScreenshotsResponse = {
+	count: number
+	next: string | null
+	previous: string | null
+	results: RawgScreenshot[]
 }

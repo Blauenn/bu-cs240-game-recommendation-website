@@ -18,6 +18,7 @@ export const teamMembers: Team[] = [
 		imageUrl: "/images/paint.jpg",
 		responsibilities: [
 			"Presentation and report",
+			"Idea brainstorming",
 		]
 	},
 	{
@@ -27,6 +28,7 @@ export const teamMembers: Team[] = [
 		imageUrl: "/images/phukhao.jpg",
 		responsibilities: [
 			"Video demonstration",
+			"Idea brainstorming",
 		]
 	},
 ]
