@@ -5,6 +5,8 @@ import { useGames } from "../features/games/hooks/useGames"
 import { PAGE_SIZE } from "../constants/webpage"
 import GamesPagination from "../componenets/Games/GamesPagination"
 import { useSearchParams } from "react-router"
+import Breadcrumbs from "../componenets/UI/Breadcrumbs"
+import GamesPaginationMobile from "../componenets/Games/GamesPaginationMobile"
 
 export default function Games() {
 	const [searchParams, setSearchParams] = useSearchParams()
@@ -52,6 +54,15 @@ export default function Games() {
 
 	return (
 		<>
+			<div className="mb-8">
+				<Breadcrumbs
+					items={[
+						{ label: "Home", href: "/" },
+						{ label: "Games", href: `/games?page=${page}` },
+					]}
+				/>
+			</div>
+
 			{/* Masonry layout */}
 			<div className="columns-1 sm:columns-2 lg:columns-3 gap-4 mb-8">
 				{!isPending ? (
@@ -69,11 +80,23 @@ export default function Games() {
 				)}
 			</div>
 
-			<GamesPagination
-				currentPage={page}
-				totalPages={totalPages}
-				onPageChange={setPage}
-			/>
+			{/* Desktop */}
+			<div className="hidden md:block">
+				<GamesPagination
+					currentPage={page}
+					totalPages={totalPages}
+					onPageChange={setPage}
+				/>
+			</div>
+
+			{/* Mobile */}
+			<div className="md:hidden">
+				<GamesPaginationMobile
+					currentPage={page}
+					totalPages={totalPages}
+					onPageChange={setPage}
+				/>
+			</div>
 		</>
 	)
 }

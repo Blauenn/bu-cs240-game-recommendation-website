@@ -1,4 +1,5 @@
 import TeamMemberCard from "../componenets/About/TeamMemberCard"
+import Breadcrumbs from "../componenets/UI/Breadcrumbs"
 import { teamMembers } from "../data/team"
 import type { Team } from "../types/team"
 
@@ -7,7 +8,16 @@ export default function About() {
 
 	return (
 		<div>
-			<h1 className="text-2xl font-semibold mb-8">ABOUT US</h1>
+			<div className="mb-8">
+				<Breadcrumbs
+					items={[
+						{ label: "Home", href: "/" },
+						{ label: "About", href: `/about` },
+					]}
+				/>
+			</div>
+
+			<h1 className="text-2xl font-semibold mb-8">Team members</h1>
 
 			<div className="grid lg:grid-cols-2 gap-4">
 				{team.map((member) => (
