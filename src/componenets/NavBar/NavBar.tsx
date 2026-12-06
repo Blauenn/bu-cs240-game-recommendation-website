@@ -1,8 +1,11 @@
 import { ListIcon, XIcon } from "@phosphor-icons/react";
 import { useState } from "react";
 import NavBarLink from "./NavBarLink";
+import { useUserStore } from "../../stores/userStore";
 
 export default function NavBar() {
+	const username = useUserStore((state) => state.username)
+
 	const [isOpen, setIsOpen] = useState<boolean>(false)
 
 	return (
@@ -14,7 +17,7 @@ export default function NavBar() {
 				<NavBarLink to="/" label="Home" />
 				<NavBarLink to="games" label="Games" />
 				<NavBarLink to="about" label="About" />
-				<NavBarLink to="/collections" label="Me" />
+				<NavBarLink to="/collections" label={username} />
 			</div>
 
 			{/* Mobile navigation */}
@@ -46,7 +49,7 @@ export default function NavBar() {
 						<NavBarLink to="/" label="Home" />
 						<NavBarLink to="/games" label="Games" />
 						<NavBarLink to="/about" label="About" />
-						<NavBarLink to="/collections" label="Me" />
+						<NavBarLink to="/collections" label={username} />
 					</div>
 				</div>
 			)}

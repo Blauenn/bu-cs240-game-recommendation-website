@@ -1,3 +1,4 @@
+import { UsersThreeIcon } from "@phosphor-icons/react"
 import TeamMemberCard from "../componenets/About/TeamMemberCard"
 import Breadcrumbs from "../componenets/UI/Breadcrumbs"
 import { teamMembers } from "../data/team"
@@ -7,7 +8,7 @@ import type { Team } from "../types/team"
 export default function About() {
 	usePageTitle("About")
 
-	const team: Team[] = teamMembers
+	const sortedTeam: Team[] = teamMembers.slice().sort((a, b) => a.id - b.id)
 
 	return (
 		<div>
@@ -20,10 +21,13 @@ export default function About() {
 				/>
 			</div>
 
-			<h1 className="text-2xl font-semibold mb-8">Team members</h1>
+			<div className="flex items-center gap-4 mb-6">
+				<UsersThreeIcon size={30} weight="duotone" />
+				<h1 className="text-2xl font-bold">Team members</h1>
+			</div>
 
 			<div className="grid lg:grid-cols-2 gap-4">
-				{team.map((member) => (
+				{sortedTeam.map((member) => (
 					<TeamMemberCard key={member.id} member={member} />
 				))}
 			</div>

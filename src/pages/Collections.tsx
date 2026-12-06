@@ -1,11 +1,12 @@
-import { useCollectionsStore } from "../stores/collections"
 import { getGameDetails } from "../features/games/api/getGameDetails"
 import GameCard from "../componenets/Games/GameCard"
-import GameCardSkeleton from "../componenets/Games/GameCardSkeleton"
 import { useQueries } from "@tanstack/react-query"
 import Breadcrumbs from "../componenets/UI/Breadcrumbs"
 import usePageTitle from "../hooks/usePageTitle"
 import { ShootingStarIcon, StarIcon } from "@phosphor-icons/react"
+import { useCollectionsStore } from "../stores/collectionsStore"
+import CollectionsUsername from "../componenets/Collections/CollectionsUsername"
+import CollectionsGameCardsSkeleton from "../componenets/Collections/CollectionsGameCardsSkeleton"
 
 export default function Collections() {
 	usePageTitle("Collections")
@@ -59,8 +60,13 @@ export default function Collections() {
 				/>
 			</div>
 
+			{/* Page header / Username */}
+			<div className="mb-10">
+				<CollectionsUsername />
+			</div>
+
 			{/* Favorites */}
-			<div className="mb-6">
+			<div className="mb-8">
 				<div className="flex items-center gap-4 mb-6">
 					<StarIcon size={30} weight="fill" className="text-primary" />
 					<h1 className="text-2xl font-bold">Favorites</h1>
@@ -68,13 +74,7 @@ export default function Collections() {
 
 				<div className="-mx-8 flex flex-row items-stretch gap-2 overflow-x-auto snap-x snap-mandatory px-8 scrollbar-hide">
 					{isFavoritesLoading ? (
-						<>
-							<GameCardSkeleton compact className="w-[90%] shrink-0 snap-center" />
-							<GameCardSkeleton compact className="w-[90%] shrink-0 snap-center" />
-							<GameCardSkeleton compact className="w-[90%] shrink-0 snap-center" />
-							<GameCardSkeleton compact className="w-[90%] shrink-0 snap-center" />
-							<GameCardSkeleton compact className="w-[90%] shrink-0 snap-center" />
-						</>
+						<CollectionsGameCardsSkeleton />
 					) : favoritesError ? (
 						<p>{favoritesError.message}</p>
 					) : favorites.length > 0 ? (
@@ -96,13 +96,7 @@ export default function Collections() {
 
 				<div className="-mx-8 flex flex-row items-stretch gap-2 overflow-x-auto snap-x snap-mandatory px-8 scrollbar-hide">
 					{isWishlistLoading ? (
-						<>
-							<GameCardSkeleton compact className="w-[90%] shrink-0 snap-center" />
-							<GameCardSkeleton compact className="w-[90%] shrink-0 snap-center" />
-							<GameCardSkeleton compact className="w-[90%] shrink-0 snap-center" />
-							<GameCardSkeleton compact className="w-[90%] shrink-0 snap-center" />
-							<GameCardSkeleton compact className="w-[90%] shrink-0 snap-center" />
-						</>
+						<CollectionsGameCardsSkeleton />
 					) : wishlistError ? (
 						<p>{wishlistError.message}</p>
 					) : wishlists.length > 0 ? (

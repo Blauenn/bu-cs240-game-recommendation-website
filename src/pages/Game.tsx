@@ -12,7 +12,7 @@ import GameRatings from "../componenets/Game/GameRatings"
 import type { GameRating } from "../features/games/types"
 import { ShootingStarIcon, StarIcon } from "@phosphor-icons/react"
 import GameDetailsSkeleton from "../componenets/Game/GameDetailsSkeleton"
-import { useCollectionsStore } from "../stores/collections"
+import { useCollectionsStore } from "../stores/collectionsStore"
 import usePageTitle from "../hooks/usePageTitle"
 
 export default function Game() {

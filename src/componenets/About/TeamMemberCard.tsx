@@ -7,7 +7,7 @@ type Props = {
 
 export default function TeamMemberCard({ member }: Props) {
 	return (
-		<div key={member.id} className="bg-surface rounded-md p-6">
+		<div className="bg-surface rounded-md p-6">
 			<div className="sm:flex items-center gap-8 mb-6">
 				{/* Image */}
 				<div className="w-full sm:w-64 aspect-square rounded-full bg-accent overflow-hidden shadow-sm shadow-primary/50 mb-4">
@@ -42,8 +42,8 @@ export default function TeamMemberCard({ member }: Props) {
 					RESPONSIBILITIES
 				</h3>
 				<ul className="list-inside">
-					{member.responsibilities.map((task) => (
-						<li className="list-disc">{task}</li>
+					{member.responsibilities.map((task, index) => (
+						<li key={index} className="list-disc">{task}</li>
 					))}
 				</ul>
 			</div>

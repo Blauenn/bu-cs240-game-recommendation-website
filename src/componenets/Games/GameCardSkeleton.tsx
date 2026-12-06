@@ -10,7 +10,10 @@ export default function GameCardSkeleton({ className, compact }: Props) {
 	const randomWidth = Math.floor(Math.random() * 14) + 13
 
 	return (
-		<div className={`bg-surface rounded-md overflow-hidden ${className}`}>
+		<div
+			className={`bg-surface rounded-md overflow-hidden ${className}`}
+			style={{ width: compact ? "12rem" : "" }}
+		>
 			{/* Image placeholder */}
 			<div
 				className="bg-foreground/20 animate-pulse"

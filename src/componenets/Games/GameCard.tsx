@@ -2,7 +2,7 @@ import { Link, useLocation } from "react-router"
 import type { Game } from "../../features/games/types"
 import Badge from "../UI/Badge"
 import { ShootingStarIcon, StarIcon } from "@phosphor-icons/react"
-import { useCollectionsStore } from "../../stores/collections"
+import { useCollectionsStore } from "../../stores/collectionsStore"
 
 type Props = {
 	game: Game
