@@ -2,12 +2,16 @@ import { Link } from "react-router"
 import type { Game } from "../../features/games/types"
 import Badge from "../UI/Badge"
 import { StarIcon } from "@phosphor-icons/react"
+import { useCollectionsStore } from "../../stores/collections"
 
 type Props = {
 	game: Game
 }
 
 export default function GameCard({ game }: Props) {
+	const { favorites, toggleFavorite } = useCollectionsStore()
+	const isFavorite = favorites.includes(game.id)
+
 	return (
 		<Link to={`/game/${game.id}`}>
 			<div key={game.id} className="bg-surface hover:scale-102 rounded-md overflow-hidden hover:shadow-md transition-all duration-200 cursor-pointer">
@@ -28,10 +32,18 @@ export default function GameCard({ game }: Props) {
 								event.preventDefault()
 								event.stopPropagation()
 
-								console.log("Yo")
+								toggleFavorite(game.id)
 							}}
-							className="size-8 shrink-0 rounded-full bg-foreground hover:bg-foreground/25 border border-transparent hover:border-surface flex items-center justify-center transition-all duration-200 cursor-pointer">
-							<StarIcon size={18} weight="duotone" className="text-primary" />
+							className={`${!isFavorite
+								? "bg-foreground hover:bg-foreground/25"
+								: "bg-primary hover:bg-primary/25"}
+							    size-8 shrink-0 rounded-full border border-transparent hover:border-surface flex items-center justify-center transition-all duration-200 cursor-pointer`}>
+							{!isFavorite
+								? (
+									<StarIcon size={18} weight="duotone" className="text-primary" />
+								) : (
+									<StarIcon size={18} weight="fill" className="text-foreground" />
+								)}
 						</button>
 					</div>
 

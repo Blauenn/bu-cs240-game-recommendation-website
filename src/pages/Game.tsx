@@ -12,6 +12,7 @@ import GameRatings from "../componenets/Game/GameRatings"
 import type { GameRating } from "../features/games/types"
 import { ShootingStarIcon, StarIcon } from "@phosphor-icons/react"
 import GameDetailsSkeleton from "../componenets/Game/GameDetailsSkeleton"
+import { useCollectionsStore } from "../stores/collections"
 
 export default function Game() {
 	const { id } = useParams()
@@ -41,6 +42,13 @@ export default function Game() {
 		isPending: isDetailPending,
 		isError: isDetailError,
 	} = useGameDetails(id!, !game)
+
+	const {
+		favorites,
+		wishlists,
+		toggleFavorite,
+		toggleWishlist,
+	} = useCollectionsStore()
 
 	if (isGamesPending) {
 		return <GameDetailsSkeleton />
@@ -75,6 +83,9 @@ export default function Game() {
 			</div>
 		)
 	}
+
+	const isFavorite = favorites.includes(detailData.id)
+	const isWishlisted = wishlists.includes(detailData.id)
 
 	return (
 		<>
@@ -137,15 +148,35 @@ export default function Game() {
 					{/* Collections */}
 					<div className="grid grid-cols-2 gap-4 mb-4">
 						{/* Favorites */}
-						<button className="bg-surface rounded-md flex items-center justify-center gap-2 md:gap-3 p-4 hover:bg-surface/50 transition-all duration-200 cursor-pointer">
+						<button
+							onClick={() => toggleFavorite(detailData.id)}
+							className={`${!isFavorite
+								? "bg-surface hover:bg-surface/50"
+								: "bg-primary hover:bg-primary/50"}
+							    rounded-md flex items-center justify-center gap-2 md:gap-3 p-4 transition-all duration-200 cursor-pointer`}>
 							<StarIcon size={26} weight="duotone" className="ml-2 md:ml-0" />
-							<p>Add to favorites</p>
+							{!isFavorite
+								? (
+									<p>Favorite</p>
+								) : (
+									<p className="font-bold">Un-favorite</p>
+								)}
 						</button>
 
 						{/* Wishlist */}
-						<button className="bg-surface rounded-md flex items-center justify-center gap-2 md:gap-3 p-4 hover:bg-surface/50 transition-all duration-200 cursor-pointer">
+						<button
+							onClick={() => toggleWishlist(detailData.id)}
+							className={`${!isWishlisted
+								? "bg-surface hover:bg-surface/50"
+								: "bg-primary hover:bg-primary/50"}
+							    rounded-md flex items-center justify-center gap-2 md:gap-3 p-4 transition-all duration-200 cursor-pointer`}>
 							<ShootingStarIcon size={26} weight="duotone" className="ml-2 md:ml-0" />
-							<p>Add to wishlist</p>
+							{!isWishlisted
+								? (
+									<p>Wishlist</p>
+								) : (
+									<p className="font-bold">Un-wishlist</p>
+								)}
 						</button>
 					</div>
 
