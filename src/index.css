@@ -31,6 +31,19 @@
 				#c089ca 75%,
 				#f79ac9 100%);
 	}
+
+
+	.scrollbar-hide {
+		/* IE and old Edge */
+		-ms-overflow-style: none;
+		/* Firefox */
+		scrollbar-width: none;
+	}
+
+	.scrollbar-hide::-webkit-scrollbar {
+		/* Chrome, Safari, newer Edge */
+		display: none;
+	}
 }
 
 @utility scale-102 {

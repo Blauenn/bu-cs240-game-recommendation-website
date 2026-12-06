@@ -65,7 +65,11 @@ export default function GameCard({ game, wishlistButton, noBadge }: Props) {
 								toggleCollection(game.slug)
 							}}
 							className={`${isActive
-								? "bg-primary hover:bg-primary/25"
+								? (`${!wishlistButton
+									? "bg-primary hover:bg-primary/25"
+									: "bg-accent hover:bg-accent/25"
+									}`
+								)
 								: "bg-foreground hover:bg-foreground/25"}
 		${cardButtonStyles}`}
 						>

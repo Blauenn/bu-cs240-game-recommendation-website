@@ -40,7 +40,7 @@ export default function GameRatings({ rating, ratings_count, sortedRatings }: Pr
 			<div className="border-t border-foreground/10 my-4" />
 
 			{/* Rating distribution */}
-			<div className="flex flex-col gap-2 pr-4">
+			<div className="flex flex-col gap-2 pr-2">
 				{ratings.map((rating) => (
 					<div key={rating.id} className="flex items-center gap-3">
 
@@ -63,7 +63,7 @@ export default function GameRatings({ rating, ratings_count, sortedRatings }: Pr
 						</div>
 
 						{/* Percentage */}
-						<p className="text-sm text-foreground/50 w-10 text-right tabular-nums">
+						<p className="text-sm text-foreground/50 w-14 text-right tabular-nums">
 							{rating.percent}%
 						</p>
 

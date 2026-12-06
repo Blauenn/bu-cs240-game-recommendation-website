@@ -5,6 +5,7 @@ import GameCardSkeleton from "../componenets/Games/GameCardSkeleton"
 import { useQueries } from "@tanstack/react-query"
 import Breadcrumbs from "../componenets/UI/Breadcrumbs"
 import usePageTitle from "../hooks/usePageTitle"
+import { ShootingStarIcon, StarIcon } from "@phosphor-icons/react"
 
 export default function Collections() {
 	usePageTitle("Collections")
@@ -60,9 +61,12 @@ export default function Collections() {
 
 			{/* Favorites */}
 			<div className="mb-6">
-				<h1 className="text-2xl font-bold mb-4">Favorites</h1>
+				<div className="flex items-center gap-4 mb-6">
+					<StarIcon size={30} weight="fill" className="text-primary" />
+					<h1 className="text-2xl font-bold">Favorites</h1>
+				</div>
 
-				<div className="flex flex-row items-stretch gap-2 overflow-x-auto snap-x snap-mandatory">
+				<div className="-mx-8 flex flex-row items-stretch gap-2 overflow-x-auto snap-x snap-mandatory px-8 scrollbar-hide">
 					{isFavoritesLoading ? (
 						<>
 							<GameCardSkeleton compact className="w-[90%] shrink-0 snap-center" />
@@ -85,9 +89,12 @@ export default function Collections() {
 
 			{/* Wishlist */}
 			<div>
-				<h1 className="text-2xl font-bold mb-4">Wishlist</h1>
+				<div className="flex items-center gap-4 mb-6">
+					<ShootingStarIcon size={30} weight="fill" className="text-accent" />
+					<h1 className="text-2xl font-bold">Wishlist</h1>
+				</div>
 
-				<div className="flex flex-row items-stretch gap-2 overflow-x-auto snap-x snap-mandatory">
+				<div className="-mx-8 flex flex-row items-stretch gap-2 overflow-x-auto snap-x snap-mandatory px-8 scrollbar-hide">
 					{isWishlistLoading ? (
 						<>
 							<GameCardSkeleton compact className="w-[90%] shrink-0 snap-center" />

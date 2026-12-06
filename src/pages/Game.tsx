@@ -49,6 +49,8 @@ export default function Game() {
 		toggleWishlist,
 	} = useCollectionsStore()
 
+	usePageTitle(detailData?.name ?? "Loading...")
+
 	if (isGamesPending) {
 		return <GameDetailsSkeleton />
 	}
@@ -82,8 +84,6 @@ export default function Game() {
 			</div>
 		)
 	}
-
-	usePageTitle(detailData.name)
 
 	const isFavorite = favorites.includes(detailData.slug)
 	const isWishlisted = wishlists.includes(detailData.slug)
@@ -155,7 +155,7 @@ export default function Game() {
 								? "bg-surface hover:bg-surface/50"
 								: "bg-primary hover:bg-primary/50"}
 							    rounded-md flex items-center justify-center gap-2 md:gap-3 p-4 transition-all duration-200 cursor-pointer`}>
-							<StarIcon size={26} weight="duotone" className="ml-2 md:ml-0" />
+							<StarIcon size={26} weight="duotone" />
 							{!isFavorite
 								? (
 									<p>Favorite</p>
@@ -169,9 +169,9 @@ export default function Game() {
 							onClick={() => toggleWishlist(detailData.slug)}
 							className={`${!isWishlisted
 								? "bg-surface hover:bg-surface/50"
-								: "bg-primary hover:bg-primary/50"}
+								: "bg-accent hover:bg-accent/40"}
 							    rounded-md flex items-center justify-center gap-2 md:gap-3 p-4 transition-all duration-200 cursor-pointer`}>
-							<ShootingStarIcon size={26} weight="duotone" className="ml-2 md:ml-0" />
+							<ShootingStarIcon size={26} weight="duotone" />
 							{!isWishlisted
 								? (
 									<p>Wishlist</p>
