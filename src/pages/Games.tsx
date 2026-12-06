@@ -13,6 +13,10 @@ export default function Games() {
 	usePageTitle("Games")
 
 	const [searchParams, setSearchParams] = useSearchParams()
+	const developer = searchParams.get("developer") ?? undefined
+	const publisher = searchParams.get("publisher") ?? undefined
+	const tag = searchParams.get("tag") ?? undefined
+	const platform = searchParams.get("platform") ?? undefined
 
 	const setPage = (newPage: number) => {
 		setSearchParams((prev) => {
@@ -28,7 +32,12 @@ export default function Games() {
 	)
 	const [totalPageCount, setTotalPageCount] = useState(0)
 
-	const { data, isPending, isError, error } = useGames(page, "indie")
+	const { data, isPending, isError, error } = useGames(page, "indie", {
+		developers: developer,
+		publishers: publisher,
+		tags: tag,
+		platforms: platform,
+	})
 
 	useEffect(() => {
 		if (data?.count !== undefined) {

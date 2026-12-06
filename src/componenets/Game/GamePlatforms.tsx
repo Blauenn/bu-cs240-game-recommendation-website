@@ -1,3 +1,4 @@
+import { Link } from "react-router"
 import type { GamePlatform } from "../../features/games/types"
 import Badge from "../UI/Badge"
 
@@ -9,7 +10,12 @@ export default function GamePlatforms({ platforms }: Props) {
 	return (
 		<div className="flex flex-wrap gap-2">
 			{platforms.map((platform) => (
-				<Badge key={platform.platform.id} label={platform.platform.name} />
+				<Link
+					key={platform.platform.id}
+					to={`/games?platform=${platform.platform.id}`}
+				>
+					<Badge label={platform.platform.name} clickable />
+				</Link>
 			))}
 		</div>
 	)

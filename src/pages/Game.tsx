@@ -1,6 +1,5 @@
 import { Link, useLocation, useParams } from "react-router"
 import { useGames } from "../features/games/hooks/useGames"
-import Badge from "../componenets/UI/Badge"
 import { useGameDetails } from "../features/games/hooks/useGameDetails"
 import GameImage from "../componenets/Game/GameImage"
 import GameAbout from "../componenets/Game/GameAbout"
@@ -14,6 +13,7 @@ import { ShootingStarIcon, StarIcon } from "@phosphor-icons/react"
 import GameDetailsSkeleton from "../componenets/Game/GameDetailsSkeleton"
 import { useCollectionsStore } from "../stores/collectionsStore"
 import usePageTitle from "../hooks/usePageTitle"
+import GameGenres from "../componenets/Game/GameGenres"
 
 export default function Game() {
 	const { slug } = useParams()
@@ -126,11 +126,7 @@ export default function Game() {
 
 					{/* Genres */}
 					<div className="mb-8">
-						<div className="flex flex-wrap gap-2">
-							{detailData.genres.map((genre) => (
-								<Badge key={genre.id} label={genre.name} />
-							))}
-						</div>
+						<GameGenres genres={detailData.genres} />
 					</div>
 
 					{/* Image: mobile */}

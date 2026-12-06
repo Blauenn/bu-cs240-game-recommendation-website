@@ -1,3 +1,4 @@
+import { Link } from "react-router"
 import type { GameTag } from "../../features/games/types"
 import Badge from "../UI/Badge"
 
@@ -9,7 +10,12 @@ export default function GameTags({ tags }: Props) {
 	return (
 		<div className="flex flex-wrap gap-2">
 			{tags.map((tag) => (
-				<Badge key={tag.id} label={tag.name} />
+				<Link
+					key={tag.id}
+					to={`/games?tag=${tag.id}`}
+				>
+					<Badge label={tag.name} clickable />
+				</Link>
 			))}
 		</div>
 	)

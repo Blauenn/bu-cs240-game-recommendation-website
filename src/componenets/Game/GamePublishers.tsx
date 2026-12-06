@@ -1,3 +1,4 @@
+import { Link } from "react-router"
 import type { RawgCompany } from "../../features/games/rawg.types"
 import Badge from "../UI/Badge"
 
@@ -8,11 +9,12 @@ export default function GamePublishers({ publishers }: Props) {
 	return (
 		<div className="flex flex-wrap gap-2">
 			{publishers.map((publisher) => (
-				<Badge
-					key={publisher.name}
-					label={publisher.name}
-				/>
+				<Link
+					key={publisher.id}
+					to={`/games?publisher=${publisher.id}`}
+				>
+					<Badge label={publisher.name} clickable />
+				</Link>
 			))}
-		</div>
-	)
+		</div>)
 }

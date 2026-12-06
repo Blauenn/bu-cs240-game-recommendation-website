@@ -1,4 +1,5 @@
 import type { GameStore } from "../../features/games/types"
+import Badge from "../UI/Badge"
 
 type Props = {
 	stores: GameStore[]
@@ -13,9 +14,8 @@ export default function GameStores({ stores }: Props) {
 					target="_blank"
 					rel="noopener noreferrer"
 					key={store.id}
-					className="bg-surface hover:bg-surface/50 rounded-md px-4 py-2 transition-all duration-200 cursor-pointer"
 				>
-					<h1 className="text-md">{store.store.name}</h1>
+					<Badge label={store.store.name} clickable />
 				</a>
 			))}
 		</div>

@@ -1,9 +1,13 @@
 import type { RawgGamesResponse } from "../rawg.types"
-import type { Game, GamesResponse } from "../types"
+import type { Game, GameFilters, GamesResponse } from "../types"
 
 const API_KEY = import.meta.env.VITE_RAWG_API_KEY
 
-export async function getGames(page = 1, genre?: string): Promise<GamesResponse> {
+export async function getGames(
+	page = 1,
+	genre: string,
+	filters: GameFilters = {},
+): Promise<GamesResponse> {
 	if (!API_KEY) {
 		throw new Error("No RAWG API key given!")
 	}
@@ -12,10 +16,23 @@ export async function getGames(page = 1, genre?: string): Promise<GamesResponse>
 		key: API_KEY,
 		page: String(page),
 		page_size: "20",
+		genres: genre
 	})
 
-	if (genre) {
-		params.set("genres", genre)
+	if (filters.developers) {
+		params.set("developers", filters.developers)
+	}
+
+	if (filters.publishers) {
+		params.set("publishers", filters.publishers)
+	}
+
+	if (filters.tags) {
+		params.set("tags", filters.tags)
+	}
+
+	if (filters.platforms) {
+		params.set("platforms", filters.platforms)
 	}
 
 	const response = await fetch(

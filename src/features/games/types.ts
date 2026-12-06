@@ -1,5 +1,12 @@
 import type { RawgCompany } from "./rawg.types"
 
+export type GameFilters = {
+	developers?: string
+	publishers?: string
+	tags?: string
+	platforms?: string
+}
+
 export type Game = {
 	id: number
 	name: string
@@ -14,12 +21,7 @@ export type Game = {
 
 	platforms: GamePlatform[]
 
-	genres: {
-		id: number
-		name: string
-		slug: string
-		image_background: string | null
-	}[]
+	genres: GameGenre[]
 
 	stores: GameStore[]
 
@@ -36,6 +38,13 @@ export type GameRating = {
 	title: string
 	count: number
 	percent: number
+}
+
+export type GameGenre = {
+	id: number
+	name: string
+	slug: string
+	image_background: string | null
 }
 
 export type GamePlatform = {

@@ -1,10 +1,6 @@
 import { useState } from "react"
 
 export default function CarouselGameSkeleton() {
-	const [screenshotCount] = useState(
-		() => Math.floor(Math.random() * 3) + 2,
-	)
-
 	return (
 		<div className="h-full w-full bg-surface rounded-md overflow-hidden animate-pulse">
 			<div className="md:flex h-full">
@@ -24,7 +20,7 @@ export default function CarouselGameSkeleton() {
 
 					{/* Screenshots */}
 					<div className="grid grid-cols-2 gap-2">
-						{Array.from({ length: screenshotCount }).map((_, index) => (
+						{Array.from({ length: 4 }).map((_, index) => (
 							<div
 								key={index}
 								className="w-full aspect-video bg-foreground/20 rounded-md"
