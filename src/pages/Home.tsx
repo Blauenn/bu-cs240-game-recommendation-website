@@ -1,6 +1,9 @@
 import CarouselGame from "../componenets/Home/CarouselGame";
+import usePageTitle from "../hooks/usePageTitle";
 
 export default function Home() {
+	usePageTitle("Indie Games Station")
+
 	return (
 		<div>
 			<h1 className="text-xl font-semibold mb-6">Recommended games</h1>

@@ -1,4 +1,4 @@
-import { Link, useParams, useSearchParams } from "react-router"
+import { Link, useLocation, useParams } from "react-router"
 import { useGames } from "../features/games/hooks/useGames"
 import Badge from "../componenets/UI/Badge"
 import { useGameDetails } from "../features/games/hooks/useGameDetails"
@@ -13,15 +13,14 @@ import type { GameRating } from "../features/games/types"
 import { ShootingStarIcon, StarIcon } from "@phosphor-icons/react"
 import GameDetailsSkeleton from "../componenets/Game/GameDetailsSkeleton"
 import { useCollectionsStore } from "../stores/collections"
+import usePageTitle from "../hooks/usePageTitle"
 
 export default function Game() {
 	const { slug } = useParams()
 
-	const [searchParams] = useSearchParams()
-	const page = Math.max(
-		1,
-		Number(searchParams.get("page")) || 1
-	)
+	const location = useLocation()
+	const from = location.state?.from ?? "/games"
+	const fromLabel = location.state?.fromLabel ?? "Games"
 
 	const {
 		data: gamesData,
@@ -84,6 +83,8 @@ export default function Game() {
 		)
 	}
 
+	usePageTitle(detailData.name)
+
 	const isFavorite = favorites.includes(detailData.slug)
 	const isWishlisted = wishlists.includes(detailData.slug)
 
@@ -93,7 +94,7 @@ export default function Game() {
 				<Breadcrumbs
 					items={[
 						{ label: "Home", href: "/" },
-						{ label: "Games", href: `/games?page=${page}` },
+						{ label: fromLabel, href: from },
 						{ label: detailData.name },
 					]}
 				/>
@@ -146,7 +147,7 @@ export default function Game() {
 					</div>
 
 					{/* Collections */}
-					<div className="grid grid-cols-2 gap-4 mb-4">
+					<div className="grid grid-cols-2 gap-2 mb-4">
 						{/* Favorites */}
 						<button
 							onClick={() => toggleFavorite(detailData.slug)}

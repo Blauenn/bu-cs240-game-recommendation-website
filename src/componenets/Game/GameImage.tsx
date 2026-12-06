@@ -16,7 +16,7 @@ export default function GameImage({ game_id, background_image }: Props) {
 				</div>
 			) : (
 				<div className="w-full aspect-video bg-surface rounded-md flex justify-center items-center">
-					<h1 className="text-xl font-bold opacity-50">NO IMAGE</h1>
+					<p className="text-xl font-bold opacity-50">NO IMAGE</p>
 				</div>
 			)}
 		</>

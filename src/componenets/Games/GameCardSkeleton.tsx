@@ -1,15 +1,20 @@
 import BadgeSkeleton from "../UI/BadgeSkeleton"
 
-export default function GameCardSkeleton() {
+type Props = {
+	className?: string
+	compact?: boolean
+}
+
+export default function GameCardSkeleton({ className, compact }: Props) {
 	const randomHeight = Math.floor(Math.random() * 13) + 12
 	const randomWidth = Math.floor(Math.random() * 14) + 13
 
 	return (
-		<div className="bg-surface rounded-md overflow-hidden">
+		<div className={`bg-surface rounded-md overflow-hidden ${className}`}>
 			{/* Image placeholder */}
 			<div
 				className="bg-foreground/20 animate-pulse"
-				style={{ height: `${randomHeight}rem` }}
+				style={{ height: compact ? "10rem" : `${randomHeight}rem` }}
 			/>
 
 			<div className="p-6">
@@ -20,11 +25,13 @@ export default function GameCardSkeleton() {
 				/>
 
 				{/* Genre placeholders */}
-				<div className="flex flex-wrap gap-2">
-					<BadgeSkeleton />
-					<BadgeSkeleton />
-					<BadgeSkeleton />
-				</div>
+				{!compact && (
+					<div className="flex flex-wrap gap-2">
+						<BadgeSkeleton />
+						<BadgeSkeleton />
+						<BadgeSkeleton />
+					</div>
+				)}
 			</div>
 		</div>
 	)

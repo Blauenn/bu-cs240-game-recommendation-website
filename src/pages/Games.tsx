@@ -7,8 +7,11 @@ import GamesPagination from "../componenets/Games/GamesPagination"
 import { useSearchParams } from "react-router"
 import Breadcrumbs from "../componenets/UI/Breadcrumbs"
 import GamesPaginationMobile from "../componenets/Games/GamesPaginationMobile"
+import usePageTitle from "../hooks/usePageTitle"
 
 export default function Games() {
+	usePageTitle("Games")
+
 	const [searchParams, setSearchParams] = useSearchParams()
 
 	const setPage = (newPage: number) => {

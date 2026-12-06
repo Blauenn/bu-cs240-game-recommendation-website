@@ -46,7 +46,7 @@ export default function NavBar() {
 						<NavBarLink to="/" label="Home" />
 						<NavBarLink to="/games" label="Games" />
 						<NavBarLink to="/about" label="About" />
-						<NavBarLink to="/collections" label="Me" />
+						<NavBarLink to="/collections" label="Collections" />
 					</div>
 				</div>
 			)}

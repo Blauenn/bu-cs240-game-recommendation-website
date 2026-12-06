@@ -1,9 +1,12 @@
 import TeamMemberCard from "../componenets/About/TeamMemberCard"
 import Breadcrumbs from "../componenets/UI/Breadcrumbs"
 import { teamMembers } from "../data/team"
+import usePageTitle from "../hooks/usePageTitle"
 import type { Team } from "../types/team"
 
 export default function About() {
+	usePageTitle("About")
+
 	const team: Team[] = teamMembers
 
 	return (
