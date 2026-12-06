@@ -15,7 +15,7 @@ import GameDetailsSkeleton from "../componenets/Game/GameDetailsSkeleton"
 import { useCollectionsStore } from "../stores/collections"
 
 export default function Game() {
-	const { id } = useParams()
+	const { slug } = useParams()
 
 	const [searchParams] = useSearchParams()
 	const page = Math.max(
@@ -31,17 +31,17 @@ export default function Game() {
 
 	const {
 		data: screenshotsData,
-	} = useGameScreenshots(id)
+	} = useGameScreenshots(slug)
 
 	const game = gamesData?.results.find(
-		(game) => game.id === Number(id)
+		(game) => game.id === Number(slug)
 	)
 
 	const {
 		data: detailData,
 		isPending: isDetailPending,
 		isError: isDetailError,
-	} = useGameDetails(id!, !game)
+	} = useGameDetails(slug!, !game)
 
 	const {
 		favorites,
@@ -84,8 +84,8 @@ export default function Game() {
 		)
 	}
 
-	const isFavorite = favorites.includes(detailData.id)
-	const isWishlisted = wishlists.includes(detailData.id)
+	const isFavorite = favorites.includes(detailData.slug)
+	const isWishlisted = wishlists.includes(detailData.slug)
 
 	return (
 		<>
@@ -149,7 +149,7 @@ export default function Game() {
 					<div className="grid grid-cols-2 gap-4 mb-4">
 						{/* Favorites */}
 						<button
-							onClick={() => toggleFavorite(detailData.id)}
+							onClick={() => toggleFavorite(detailData.slug)}
 							className={`${!isFavorite
 								? "bg-surface hover:bg-surface/50"
 								: "bg-primary hover:bg-primary/50"}
@@ -165,7 +165,7 @@ export default function Game() {
 
 						{/* Wishlist */}
 						<button
-							onClick={() => toggleWishlist(detailData.id)}
+							onClick={() => toggleWishlist(detailData.slug)}
 							className={`${!isWishlisted
 								? "bg-surface hover:bg-surface/50"
 								: "bg-primary hover:bg-primary/50"}

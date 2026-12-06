@@ -10,11 +10,11 @@ type Props = {
 
 export default function GameCard({ game }: Props) {
 	const { favorites, toggleFavorite } = useCollectionsStore()
-	const isFavorite = favorites.includes(game.id)
+	const isFavorite = favorites.includes(game.slug)
 
 	return (
-		<Link to={`/game/${game.id}`}>
-			<div key={game.id} className="bg-surface hover:scale-102 rounded-md overflow-hidden hover:shadow-md transition-all duration-200 cursor-pointer">
+		<Link to={`/game/${game.slug}`}>
+			<div key={game.slug} className="bg-surface hover:scale-102 rounded-md overflow-hidden hover:shadow-md transition-all duration-200 cursor-pointer">
 				<img
 					src={game.background_image ?? ""}
 					alt={`image-${game.id}`}
@@ -32,7 +32,7 @@ export default function GameCard({ game }: Props) {
 								event.preventDefault()
 								event.stopPropagation()
 
-								toggleFavorite(game.id)
+								toggleFavorite(game.slug)
 							}}
 							className={`${!isFavorite
 								? "bg-foreground hover:bg-foreground/25"

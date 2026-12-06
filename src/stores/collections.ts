@@ -3,16 +3,16 @@ import { create } from "zustand"
 import { persist, createJSONStorage } from "zustand/middleware"
 
 type CollectionsState = {
-	favorites: number[]
-	wishlists: number[]
+	favorites: string[]
+	wishlists: string[]
 
-	addFavorite: (gameId: number) => void
-	removeFavorite: (gameId: number) => void
-	toggleFavorite: (gameId: number) => void
+	addFavorite: (gameId: string) => void
+	removeFavorite: (gameId: string) => void
+	toggleFavorite: (gameId: string) => void
 
-	addWishlist: (gameId: number) => void
-	removeWishlist: (gameId: number) => void
-	toggleWishlist: (gameId: number) => void
+	addWishlist: (gameId: string) => void
+	removeWishlist: (gameId: string) => void
+	toggleWishlist: (gameId: string) => void
 }
 
 export const useCollectionsStore = create<CollectionsState>()(

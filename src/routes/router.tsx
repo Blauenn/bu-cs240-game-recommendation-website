@@ -22,7 +22,7 @@ const router = createBrowserRouter([
 				Component: Games,
 			},
 			{
-				path: "game/:id",
+				path: "game/:slug",
 				Component: Game,
 			},
 			{

@@ -3,7 +3,6 @@ import NavBar from "./componenets/NavBar/NavBar"
 import ScrollToTop from "./componenets/UI/ScrollToTop"
 
 function App() {
-
 	return (
 		<div className="min-h-screen bg-dusk text-foreground">
 			<ScrollToTop />

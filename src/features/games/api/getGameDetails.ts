@@ -4,9 +4,9 @@ import { mapGame } from "./mapGames"
 
 const API_KEY = import.meta.env.VITE_RAWG_API_KEY
 
-export async function getGameDetails(id: string): Promise<GameDetails> {
+export async function getGameDetails(slug: string): Promise<GameDetails> {
 	const response = await fetch(
-		`https://api.rawg.io/api/games/${id}?key=${API_KEY}`
+		`https://api.rawg.io/api/games/${slug}?key=${API_KEY}`
 	)
 
 	if (!response.ok) {
