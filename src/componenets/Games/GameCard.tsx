@@ -44,7 +44,7 @@ export default function GameCard({ game, wishlistButton, noBadge }: Props) {
 				fromLabel,
 			}}
 		>
-			<div key={game.slug} className="bg-surface hover:scale-102 rounded-md overflow-hidden hover:shadow-md transition-all duration-200 cursor-pointer">
+			<div key={game.slug} className="h-full bg-surface hover:scale-102 rounded-md overflow-hidden hover:shadow-md transition-all duration-200 cursor-pointer">
 				<img
 					src={game.background_image ?? ""}
 					alt={`image-${game.id}`}

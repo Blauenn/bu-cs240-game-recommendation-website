@@ -88,16 +88,16 @@ export default function Game() {
 	const isFavorite = favorites.includes(detailData.slug)
 	const isWishlisted = wishlists.includes(detailData.slug)
 
+	const breadcrumbItems = [
+		{ label: "Home", href: "/" },
+		...(from !== "/" ? [{ label: fromLabel, href: from }] : []),
+		{ label: detailData.name },
+	]
+
 	return (
 		<>
 			<div className="mb-8">
-				<Breadcrumbs
-					items={[
-						{ label: "Home", href: "/" },
-						{ label: fromLabel, href: from },
-						{ label: detailData.name },
-					]}
-				/>
+				<Breadcrumbs items={breadcrumbItems} />
 			</div>
 
 			<div className="md:flex gap-12">

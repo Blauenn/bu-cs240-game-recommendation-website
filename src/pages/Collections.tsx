@@ -78,7 +78,7 @@ export default function Collections() {
 					) : favoritesError ? (
 						<p>{favoritesError.message}</p>
 					) : favorites.length > 0 ? (
-						favoriteGames.map((game) => (
+						favoriteGames.toReversed().map((game) => (
 							<GameCard key={game.slug} game={game} noBadge />
 						))
 					) : (
@@ -100,7 +100,7 @@ export default function Collections() {
 					) : wishlistError ? (
 						<p>{wishlistError.message}</p>
 					) : wishlists.length > 0 ? (
-						wishlistGames.map((game) => (
+						wishlistGames.toReversed().map((game) => (
 							<GameCard key={game.slug} game={game} wishlistButton noBadge />
 						))
 					) : (
