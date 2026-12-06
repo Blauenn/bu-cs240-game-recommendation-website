@@ -11,6 +11,7 @@ import GameInfoSection1 from "../componenets/Game/GameInfoSection1"
 import GameRatings from "../componenets/Game/GameRatings"
 import type { GameRating } from "../features/games/types"
 import { ShootingStarIcon, StarIcon } from "@phosphor-icons/react"
+import GameDetailsSkeleton from "../componenets/Game/GameDetailsSkeleton"
 
 export default function Game() {
 	const { id } = useParams()
@@ -42,7 +43,7 @@ export default function Game() {
 	} = useGameDetails(id!, !game)
 
 	if (isGamesPending) {
-		return <div>Loading...</div>
+		return <GameDetailsSkeleton />
 	}
 
 	if (isGamesError || !gamesData) {
@@ -50,7 +51,7 @@ export default function Game() {
 	}
 
 	if (!game && isDetailPending) {
-		return <div>Loading...</div>
+		return <GameDetailsSkeleton />
 	}
 
 	if (!game && (isDetailError || !detailData)) {

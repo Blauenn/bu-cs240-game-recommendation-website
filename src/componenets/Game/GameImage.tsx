@@ -11,7 +11,7 @@ export default function GameImage({ game_id, background_image }: Props) {
 					<img
 						src={background_image}
 						alt={`image-${game_id}`}
-						className="w-full object-contain"
+						className="w-full object-contain bg-surface"
 					/>
 				</div>
 			) : (
