@@ -1,17 +1,16 @@
-import type { GameDetails } from "../../features/games/types"
-
 type Props = {
-	detailData: GameDetails
+	game_id: number
+	background_image: string | null
 }
 
-export default function GameImage({ detailData }: Props) {
+export default function GameImage({ game_id, background_image }: Props) {
 	return (
 		<>
-			{detailData.background_image ? (
+			{background_image ? (
 				<div className="w-full bg-surface rounded-md overflow-hidden">
 					<img
-						src={detailData.background_image}
-						alt={`image-${detailData.id}`}
+						src={background_image}
+						alt={`image-${game_id}`}
 						className="w-full object-contain"
 					/>
 				</div>

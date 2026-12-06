@@ -1,14 +1,16 @@
 import { Link, useParams, useSearchParams } from "react-router"
-import { StarIcon } from "@phosphor-icons/react"
 import { useGames } from "../features/games/hooks/useGames"
 import Badge from "../componenets/UI/Badge"
 import { useGameDetails } from "../features/games/hooks/useGameDetails"
-import { ratingBackgroundColors, ratingTextColors } from "../constants/colors"
 import GameImage from "../componenets/Game/GameImage"
 import GameAbout from "../componenets/Game/GameAbout"
 import { useGameScreenshots } from "../features/games/hooks/useGameScreenshots"
 import GameScreenshots from "../componenets/Game/GameScreenshots"
 import Breadcrumbs from "../componenets/UI/Breadcrumbs"
+import GameInfoSection1 from "../componenets/Game/GameInfoSection1"
+import GameRatings from "../componenets/Game/GameRatings"
+import type { GameRating } from "../features/games/types"
+import { ShootingStarIcon, StarIcon } from "@phosphor-icons/react"
 
 export default function Game() {
 	const { id } = useParams()
@@ -55,7 +57,7 @@ export default function Game() {
 		return <div>Game not found.</div>
 	}
 
-	const sortedRatings = detailData?.ratings
+	const sortedRatings: GameRating[] | undefined = detailData?.ratings
 		.slice()
 		.sort((a, b) => b.id - a.id)
 
@@ -87,10 +89,27 @@ export default function Game() {
 
 			<div className="md:flex gap-12">
 				<div className="basis-2/5">
+					{/* Release date */}
+					{detailData.released && (
+						<p className="text-sm font-bold opacity-50 mb-2">
+							{new Date(detailData.released).toLocaleDateString("en-GB", {
+								day: "numeric",
+								month: "long",
+								year: "numeric",
+							})}
+						</p>
+					)}
+
 					{/* Title */}
-					<h1 className="text-4xl md:text-5xl font-black tracking-wider wrap-break-word mb-6">
-						{detailData.name.toUpperCase()}
-					</h1>
+					<div className="mb-6">
+						<a
+							href={detailData.website}
+							target="_blank"
+							rel="noreferrer"
+							className="text-4xl md:text-5xl font-black tracking-wider leading-tight wrap-break-word border-b-4 border-transparent hover:border-foreground transition-all duration-200 cursor-pointer pb-px">
+							{detailData.name.toUpperCase()}
+						</a>
+					</div>
 
 					{/* Genres */}
 					<div className="mb-8">
@@ -104,7 +123,7 @@ export default function Game() {
 					{/* Image: mobile */}
 					<div className="md:hidden mb-6">
 						<div className="mb-2">
-							<GameImage detailData={detailData} />
+							<GameImage game_id={detailData.id} background_image={detailData.background_image} />
 						</div>
 
 						{screenshotsData && (
@@ -114,59 +133,38 @@ export default function Game() {
 						)}
 					</div>
 
-					{/* Ratings */}
-					<div className="flex items-center justify-start flex-wrap gap-8 bg-surface rounded-md p-3 mb-4">
-						<div className="flex items-center gap-4">
-							<StarIcon size={22} weight="fill" className="text-yellow-400" />
-							<p className="text-lg font-bold">
-								{detailData.rating}
-								<span className="opacity-50 ml-2">({detailData.ratings_count})</span>
-							</p>
-						</div>
+					{/* Collections */}
+					<div className="grid grid-cols-2 gap-4 mb-4">
+						{/* Favorites */}
+						<button className="bg-surface rounded-md flex items-center justify-center gap-2 md:gap-3 p-4 hover:bg-surface/50 transition-all duration-200 cursor-pointer">
+							<StarIcon size={26} weight="duotone" className="ml-2 md:ml-0" />
+							<p>Add to favorites</p>
+						</button>
+
+						{/* Wishlist */}
+						<button className="bg-surface rounded-md flex items-center justify-center gap-2 md:gap-3 p-4 hover:bg-surface/50 transition-all duration-200 cursor-pointer">
+							<ShootingStarIcon size={26} weight="duotone" className="ml-2 md:ml-0" />
+							<p>Add to wishlist</p>
+						</button>
 					</div>
 
-					{/* Ratings by numbers */}
-					<div className="flex flex-col gap-6 mb-8">
-						<div className="flex flex-wrap gap-4">
-							<div className="flex w-full h-8 rounded-md overflow-hidden">
-								{sortedRatings?.map((rating) => (
-									<div
-										key={rating.id}
-										style={{ width: `${rating.percent}%` }}
-										title={`${rating.title}: ${rating.percent}%`}
-										className={`h-full ${ratingBackgroundColors[rating.id]} flex items-center justify-start gap-2 px-4 py-2`}
-									>
-										<div className="hidden sm:flex items-center gap-1">
-											<p className="font-bold">{rating.id}</p>
-											<StarIcon size={12} weight="fill" />
-										</div>
-										<p className="">{rating.count}</p>
-									</div>
-								))}
-							</div>
-						</div>
-
-						{/* Ratings list */}
-						<div className="sm:hidden flex flex-col gap-2">
-							{sortedRatings?.map((rating) => (
-								<div
-									key={rating.id}
-									className="flex gap-4 items-center"
-								>
-									<div className="flex gap-1 items-center">
-										<p className="w-4 text-lg font-bold">{rating.id}</p>
-										<StarIcon size={20} weight="fill" className={ratingTextColors[rating.id]} />
-									</div>
-									<p className="text-lg">{rating.count} ratings</p>
-								</div>
-							))}
-						</div>
+					{/* Ratings */}
+					<div className="mb-8">
+						<GameRatings
+							rating={detailData.rating}
+							ratings_count={detailData.ratings_count}
+							sortedRatings={sortedRatings}
+						/>
 					</div>
 
 					{/* About: desktop */}
-					<div className="hidden md:block">
+					<div className="hidden md:block mb-8">
 						<h2 className="text-2xl font-bold mb-3">ABOUT</h2>
-						<GameAbout detailData={detailData} truncateLength={400} />
+						<GameAbout description_raw={detailData.description_raw} truncateLength={400} />
+					</div>
+
+					<div className="hidden md:block">
+						<GameInfoSection1 detailData={detailData} />
 					</div>
 				</div>
 
@@ -174,7 +172,7 @@ export default function Game() {
 					{/* Image: desktop */}
 					<div className="hidden md:block mb-8">
 						<div className="mb-2">
-							<GameImage detailData={detailData} />
+							<GameImage game_id={detailData.id} background_image={detailData.background_image} />
 						</div>
 
 						{screenshotsData && (
@@ -187,24 +185,11 @@ export default function Game() {
 					{/* About: mobile */}
 					<div className="md:hidden mb-8">
 						<h2 className="text-2xl font-bold mb-3">ABOUT</h2>
-						<GameAbout detailData={detailData} truncateLength={150} />
+						<GameAbout description_raw={detailData.description_raw} truncateLength={150} />
 					</div>
 
-					<div className="">
-						<h1 className="text-2xl font-bold mb-4">Where to buy</h1>
-						<div className="flex flex-wrap gap-2">
-							{detailData.stores.map((store) => (
-								<a
-									href={`https://${store.store.domain}`}
-									target="_blank"
-									rel="noopener noreferrer"
-									key={store.id}
-									className="bg-surface hover:bg-surface/50 rounded-md px-4 py-3 transition-all duration-200"
-								>
-									<h1 className="text-md">{store.store.name.toUpperCase()}</h1>
-								</a>
-							))}
-						</div>
+					<div className="md:hidden">
+						<GameInfoSection1 detailData={detailData} />
 					</div>
 				</div>
 			</div>

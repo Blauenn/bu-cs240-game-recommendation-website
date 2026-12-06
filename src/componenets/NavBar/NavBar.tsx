@@ -38,7 +38,7 @@ export default function NavBar() {
 					<div className="absolute right-0 top-0 h-full w-3/4 bg-surface flex flex-col items-center justify-center gap-12 shadow-xl">
 						<button
 							onClick={() => setIsOpen(false)}
-							className="absolute top-8 right-8 bg-foreground hover:bg-foreground/50 text-surface p-2 rounded-md cursor-pointer transition-all duration-200"
+							className="absolute top-10 right-8 bg-foreground hover:bg-foreground/50 text-surface p-2 rounded-md cursor-pointer transition-all duration-200"
 						>
 							<XIcon size={32} weight="bold" />
 						</button>

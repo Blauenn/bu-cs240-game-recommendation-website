@@ -77,6 +77,24 @@ export async function getGames(page = 1, genre?: string): Promise<GamesResponse>
 			slug: tag.slug,
 			image_background: tag.image_background,
 		})),
+
+		developers: (game.developers ?? []).map((developer) => ({
+			id: developer.id,
+			name: developer.name,
+			slug: developer.slug,
+			games_count: developer.games_count,
+			image_background: developer.image_background,
+		})),
+
+		publishers: (game.publishers ?? []).map((publisher) => ({
+			id: publisher.id,
+			name: publisher.name,
+			slug: publisher.slug,
+			games_count: publisher.games_count,
+			image_background: publisher.image_background,
+		})),
+
+		website: game.website
 	}))
 
 	return {

@@ -34,6 +34,14 @@ export default function Games() {
 	}, [data?.count])
 
 	const totalPages = Math.ceil(totalPageCount / PAGE_SIZE)
+	//
+	// Scroll to the top of the page when the page is changed
+	useEffect(() => {
+		window.scrollTo({
+			top: 0,
+			behavior: "smooth",
+		})
+	}, [page])
 
 	if (isError) {
 		return (
@@ -43,14 +51,6 @@ export default function Games() {
 			</div>
 		)
 	}
-
-	// Scroll to the top of the page when the page is changed
-	useEffect(() => {
-		window.scrollTo({
-			top: 0,
-			behavior: "smooth",
-		})
-	}, [page])
 
 	return (
 		<>

@@ -53,6 +53,11 @@ export type RawgGame = {
 		slug: string
 		image_background: string | null
 	}[]
+
+	developers: RawgCompany[]
+	publishers: RawgCompany[]
+
+	website: string
 }
 
 export type RawgGameDetails = RawgGame & {
@@ -80,4 +85,12 @@ export type RawgScreenshotsResponse = {
 	next: string | null
 	previous: string | null
 	results: RawgScreenshot[]
+}
+
+export type RawgCompany = {
+	id: number
+	name: string
+	slug: string
+	games_count: number
+	image_background: string | null
 }

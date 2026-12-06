@@ -1,15 +1,14 @@
 import { useState } from "react"
-import type { GameDetails } from "../../features/games/types"
 
 type Props = {
-	detailData: GameDetails
+	description_raw: string
 	truncateLength: number
 }
 
-export default function GameAbout({ detailData, truncateLength }: Props) {
+export default function GameAbout({ description_raw, truncateLength }: Props) {
 	const [expanded, setExpanded] = useState<boolean>(false)
 
-	const description = detailData.description_raw
+	const description = description_raw
 	const isLong = description.length > truncateLength
 
 	const displayedDescription = expanded
@@ -21,12 +20,12 @@ export default function GameAbout({ detailData, truncateLength }: Props) {
 			{displayedDescription}
 
 			{isLong && (
-				<span
+				<button
 					onClick={() => setExpanded((prev) => !prev)}
-					className="ml-2 font-bold hover:underline cursor-pointer"
+					className="text-xs ml-2 bg-surface rounded-md px-2 py-1 hover:bg-surface/50 transition-all duration-200 cursor-pointer"
 				>
 					{expanded ? "See less" : "See more"}
-				</span>
+				</button>
 			)}
 		</p>
 	)

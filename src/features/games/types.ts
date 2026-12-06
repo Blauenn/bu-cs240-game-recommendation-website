@@ -1,3 +1,5 @@
+import type { RawgCompany } from "./rawg.types"
+
 export type Game = {
 	id: number
 	name: string
@@ -5,29 +7,12 @@ export type Game = {
 	released: string | null
 	background_image: string | null
 	rating: number
-	ratings: {
-		id: number
-		title: string
-		count: number
-		percent: number
-	}[]
+	ratings: GameRating[]
 
 	ratings_count: number
 	metacritic: number | null
 
-	platforms: {
-		platform: {
-			id: number
-			name: string
-			slug: string
-			image_background: string | null
-		}
-		released_at: string | null
-		requirements_en: {
-			minimum: string
-			recommended: string
-		} | null
-	}[]
+	platforms: GamePlatform[]
 
 	genres: {
 		id: number
@@ -36,23 +21,53 @@ export type Game = {
 		image_background: string | null
 	}[]
 
-	stores: {
-		id: number
-		store: {
-			id: number
-			name: string
-			slug: string
-			domain: string
-			image_background: string | null
-		}
-	}[]
+	stores: GameStore[]
 
-	tags: {
+	tags: GameTag[]
+
+	developers: RawgCompany[]
+	publishers: RawgCompany[]
+
+	website: string
+}
+
+export type GameRating = {
+	id: number
+	title: string
+	count: number
+	percent: number
+}
+
+export type GamePlatform = {
+	platform: {
 		id: number
 		name: string
 		slug: string
 		image_background: string | null
-	}[]
+	}
+	released_at: string | null
+	requirements_en: {
+		minimum: string
+		recommended: string
+	} | null
+}
+
+export type GameStore = {
+	id: number
+	store: {
+		id: number
+		name: string
+		slug: string
+		domain: string
+		image_background: string | null
+	}
+}
+
+export type GameTag = {
+	id: number
+	name: string
+	slug: string
+	image_background: string | null
 }
 
 export type GameDetails = Game & {

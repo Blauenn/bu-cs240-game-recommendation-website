@@ -16,5 +16,8 @@ export function mapGame(game: RawgGame): Game {
 		genres: game.genres,
 		stores: game.stores,
 		tags: game.tags,
+		developers: game.developers,
+		publishers: game.publishers,
+		website: game.website,
 	}
 }
