@@ -1,5 +1,3 @@
-import { useState } from "react"
-
 export default function CarouselGameSkeleton() {
 	return (
 		<div className="h-full w-full bg-surface rounded-md overflow-hidden animate-pulse">
@@ -19,7 +17,7 @@ export default function CarouselGameSkeleton() {
 					</div>
 
 					{/* Screenshots */}
-					<div className="grid grid-cols-2 gap-2">
+					<div className="hidden md:grid grid-cols-2 gap-2">
 						{Array.from({ length: 4 }).map((_, index) => (
 							<div
 								key={index}

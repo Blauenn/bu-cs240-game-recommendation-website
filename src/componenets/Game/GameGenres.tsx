@@ -9,7 +9,7 @@ export default function GameGenres({ genres }: Props) {
 	return (
 		<div className="flex flex-wrap gap-2">
 			{genres.map((genre) => (
-				<Badge label={genre.name} />
+				<Badge key={genre.id} label={genre.name} />
 			))}
 		</div>
 	)

@@ -24,7 +24,7 @@ export default function CollectionsUsername() {
 	return (
 		<>
 			<p className="opacity-50 font-bold mb-2">
-				Games collection of...
+				Game collections of...
 			</p>
 
 			<div className="flex items-center gap-6">

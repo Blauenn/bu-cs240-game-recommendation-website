@@ -30,7 +30,7 @@ export default function TeamMemberCard({ member }: Props) {
 					</h2>
 
 					{/* Student ID */}
-					<h3 className="text-lg">
+					<h3 className="text-lg font-bold text-foreground/50">
 						{formatStudentId(member.id)}
 					</h3>
 				</div>
