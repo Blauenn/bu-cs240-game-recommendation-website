@@ -37,6 +37,8 @@ export default function About() {
 						<GithubLogoIcon weight="duotone" className="opacity-75 text-4xl mb-1" />
 						<a
 							href="https://github.com/Blauenn/bu-cs240-game-recommendation-website"
+							target="_blank"
+							rel="noopener noreferrer"
 							className="text-3xl font-black pb-px border-b-2 border-foreground md:border-transparent hover:border-foreground transition-all duration-200 cursor-pointer">
 							GitHub repository
 						</a>
