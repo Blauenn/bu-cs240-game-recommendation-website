@@ -5,7 +5,7 @@ export const teamMembers: Team[] = [
 		id: 1680706759,
 		firstName: "Nawee",
 		lastName: "Moongmart",
-		imageUrl: "https://preview.redd.it/thoughts-on-jason-duval-so-far-v0-xtw3gvmplu2i1.jpeg?width=640&crop=smart&auto=webp&s=61ddc35399897cec21ac298b30b6b91ce45bd117",
+		imageUrl: "https://avatars.githubusercontent.com/u/85344725?v=4",
 		responsibilities: [
 			"Developer",
 			"UX/UI design.",
@@ -19,6 +19,7 @@ export const teamMembers: Team[] = [
 		responsibilities: [
 			"Presentation and report",
 			"Idea brainstorming",
+			"Quality assurance",
 		]
 	},
 	{
@@ -28,7 +29,7 @@ export const teamMembers: Team[] = [
 		imageUrl: "/images/phukhao.jpg",
 		responsibilities: [
 			"Video demonstration",
-			"Idea brainstorming",
+			"Tester",
 		]
 	},
 ]

@@ -7,7 +7,7 @@ type Props = {
 
 export default function TeamMemberCard({ member }: Props) {
 	return (
-		<div className="bg-surface rounded-md p-6">
+		<div className="bg-surface rounded-md p-6 flex flex-col self-stretch">
 			<div className="sm:flex items-center gap-8 mb-6">
 				{/* Image */}
 				<div className="w-full sm:w-64 aspect-square rounded-full bg-accent overflow-hidden shadow-sm shadow-primary/50 mb-4">
@@ -37,7 +37,7 @@ export default function TeamMemberCard({ member }: Props) {
 			</div>
 
 			{/* Responsibilities */}
-			<div className="border-t-2 border-accent bg-foreground/10 px-3 py-2">
+			<div className="mt-auto border-t-2 border-accent bg-foreground/10 px-3 py-2">
 				<h3 className="text-lg font-bold mb-1">
 					RESPONSIBILITIES
 				</h3>
@@ -47,8 +47,6 @@ export default function TeamMemberCard({ member }: Props) {
 					))}
 				</ul>
 			</div>
-
-			<p className=""></p>
 		</div>
 	)
 }

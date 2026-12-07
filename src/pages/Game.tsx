@@ -119,7 +119,7 @@ export default function Game() {
 							href={detailData.website}
 							target="_blank"
 							rel="noreferrer"
-							className="text-4xl md:text-5xl font-black tracking-wider leading-tight wrap-break-word border-b-4 border-transparent hover:border-foreground transition-all duration-200 cursor-pointer pb-px">
+							className="text-4xl md:text-5xl font-black tracking-wider leading-tight wrap-break-word border-b-4 border-foreground md:border-transparent md:hover:border-foreground transition-all duration-200 cursor-pointer pb-px">
 							{detailData.name.toUpperCase()}
 						</a>
 					</div>
